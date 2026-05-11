@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amistades — GAMIX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/amistades.css" />
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div class="particles" id="particles"></div>
+<div class="bg-watermark">GAMIX</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar">
+    <div class="brand">
+        <div class="logo-circle">
+            <img src="../img/logo.png" alt="Logo" width="80" height="80" onerror="this.style.display='none'">
+            <span class="brand-fallback">GAMIX</span>
+        </div>
+    </div>
+
+    <div class="navbar-center">
+        <a href="../index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+        </a>
+        <a href="#" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Amigos
+        </a>
+        <a href="#" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Mensajes
+        </a>
+    </div>
+
+    <div class="navbar-right">
+        <button class="notif-btn" id="notifBtn" onclick="toggleNotifPanel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+        </button>
+        <div class="user-info">
+            <div class="user-avatar" id="userLetra">U</div>
+            <div>
+                <p class="user-nombre" id="userNombre">Usuario</p>
+                <p class="user-id" id="userId"></p>
+            </div>
+        </div>
+        <button class="btn-logout" onclick="cerrarSesion()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Salir
+        </button>
+    </div>
+</nav>
+
+<!-- ═══════════════ LAYOUT PRINCIPAL ═══════════════ -->
+<div class="main-layout">
+
+    <!-- ── SIDEBAR: Filtros / Stats ── -->
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <p class="sidebar-label">FILTRAR</p>
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Todos
+                <span class="filter-count" id="countAll">0</span>
+            </button>
+            <button class="filter-btn" data-filter="online" onclick="setFilter('online',this)">
+                <span class="status-dot online"></span>
+                Online
+                <span class="filter-count" id="countOnline">0</span>
+            </button>
+            <button class="filter-btn" data-filter="offline" onclick="setFilter('offline',this)">
+                <span class="status-dot offline"></span>
+                Offline
+                <span class="filter-count" id="countOffline">0</span>
+            </button>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section">
+            <p class="sidebar-label">ACCIONES</p>
+            <button class="filter-btn" onclick="openAddFriendModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                Añadir Amigo
+            </button>
+            <button class="filter-btn" onclick="openHistorialModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/><polyline points="3 3 3 7 7 7"/></svg>
+                Historial
+            </button>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-stat">
+            <span class="stat-label">Tu ID</span>
+            <span class="stat-value accent" id="sidebarId">—</span>
+        </div>
+    </aside>
+
+    <!-- ── CONTENIDO CENTRAL ── -->
+    <main class="friends-main">
+        <div class="section-header">
+            <h2 class="section-title">Mis <span>Amigos</span></h2>
+            <div class="search-inline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchFriends" placeholder="Buscar amigo…" oninput="filtrarAmigos()" />
+            </div>
+        </div>
+
+        <!-- Estado: cargando -->
+        <div class="state-loading" id="loadingFriends">
+            <div class="spinner"></div>
+            <p>Cargando amigos…</p>
+        </div>
+        <!-- Estado: vacío -->
+        <div class="state-empty" id="emptyFriends" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <p>Aún no tienes amigos</p>
+            <button class="btn-accent-sm" onclick="openAddFriendModal()">Añadir el primero</button>
+        </div>
+        <!-- Grid de amigos -->
+        <div class="friends-grid" id="friendsGrid" style="display:none"></div>
+    </main>
+
+    <!-- ── PANEL NOTIFICACIONES (lateral derecho) ── -->
+    <aside class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+            <span class="notif-title">Notificaciones</span>
+            <button class="mark-all-btn" onclick="marcarTodasLeidas()">Marcar todas</button>
+        </div>
+        <div class="notif-list" id="notifList">
+            <div class="state-loading" style="padding:32px 0">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<!-- ═══════════════ MODAL: Añadir Amigo ═══════════════ -->
+<div class="modal-overlay" id="modalAddFriend" onclick="closeModalOutside(event,'modalAddFriend')">
+    <div class="modal-box wide">
+        <div class="modal-head">
+            <h3>Añadir Amigo</h3>
+            <button class="modal-close" onclick="closeModal('modalAddFriend')">✕</button>
+        </div>
+        <div class="modal-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchUsers" placeholder="Buscar por nombre o ID…" oninput="buscarUsuarios()" autocomplete="off" />
+            <div class="search-spinner" id="searchSpinner" style="display:none"><div class="spinner small"></div></div>
+        </div>
+        <div class="users-list" id="usersList">
+            <p class="users-hint">Escribe para buscar usuarios…</p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ MODAL: Historial ═══════════════ -->
+<div class="modal-overlay" id="modalHistorial" onclick="closeModalOutside(event,'modalHistorial')">
+    <div class="modal-box wide">
+        <div class="modal-head">
+            <h3>Historial de Solicitudes</h3>
+            <button class="modal-close" onclick="closeModal('modalHistorial')">✕</button>
+        </div>
+        <div class="historial-tabs">
+            <button class="htab active" onclick="setHistorialTab('enviadas',this)">Enviadas</button>
+            <button class="htab" onclick="setHistorialTab('recibidas',this)">Recibidas</button>
+            <button class="htab" onclick="setHistorialTab('pendientes',this)">Pendientes</button>
+        </div>
+        <div class="historial-list" id="historialList">
+            <div class="state-loading" style="padding:32px 0"><div class="spinner"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ MODAL: Confirmación eliminar ═══════════════ -->
+<div class="modal-overlay" id="modalConfirm" onclick="closeModalOutside(event,'modalConfirm')">
+    <div class="modal-box narrow">
+        <div class="modal-head danger">
+            <h3>Eliminar Amigo</h3>
+            <button class="modal-close" onclick="closeModal('modalConfirm')">✕</button>
+        </div>
+        <div class="confirm-body">
+            <div class="confirm-avatar" id="confirmAvatar">U</div>
+            <p class="confirm-msg">¿Estás seguro de que deseas eliminar a <strong id="confirmNombre"></strong> de tu lista de amigos?</p>
+            <p class="confirm-sub">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-ghost" onclick="closeModal('modalConfirm')">Cancelar</button>
+            <button class="btn-danger" id="confirmDeleteBtn">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../js/panelusuario.js"></script>
+</body>
+</html>

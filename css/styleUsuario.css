@@ -1,0 +1,268 @@
+:root {
+    --bg: #0a0c10;
+    --bg-card: #13151c;
+    --bg-input: #1a1d27;
+    --border: #1e2130;
+    --accent: #1db992;
+    --accent-dark: #0f7a60;
+    --accent-glow: rgba(29, 185, 146, 0.12);
+    --text: #e8eaf0;
+    --text-muted: #4b5263;
+    --danger: #e05c5c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fondo atmosférico igual al resto del proyecto */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 60% 50% at 15% 50%, rgba(29, 185, 146, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 85% 30%, rgba(29, 185, 146, 0.05) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 100%, rgba(15, 122, 96, 0.08) 0%, transparent 60%),
+        #0a0c10;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(29, 185, 146, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 185, 146, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.bg-watermark {
+    position: fixed;
+    bottom: -60px;
+    right: -60px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 220px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    color: rgba(29, 185, 146, 0.025);
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Partículas */
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    height: 64px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+    opacity: 0.4;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.logo-circle {
+    width: 200px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+
+}
+
+
+
+.brand-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--text);
+}
+
+/* Info del usuario */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.user-nombre {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.user-role {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+}
+
+/* Botón cerrar sesión */
+.btn-logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(224, 92, 92, 0.08);
+    border: 1px solid rgba(224, 92, 92, 0.25);
+    border-radius: 6px;
+    color: var(--danger);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-logout:hover {
+    background: rgba(224, 92, 92, 0.15);
+    box-shadow: 0 0 16px rgba(224, 92, 92, 0.1);
+}
+
+.btn-logout svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ===== CONTENIDO TEMPORAL ===== */
+.content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.coming-soon {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.coming-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.coming-title span {
+    color: var(--accent);
+}
+
+.coming-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 360px;
+    line-height: 1.7;
+}
+
+/* Línea decorativa */
+.divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+    margin: 4px 0;
+}
